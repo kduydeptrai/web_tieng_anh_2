@@ -93,7 +93,73 @@
             color: var(--white);
             background-color: var(--primary);
         }
+/* --- CSS THÊM MỚI: ẨN NÚT HAMBURGER TRÊN PC VÀ ĐỊNH DẠNG NÚT TẮT --- */
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    color: var(--primary);
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.3s;
+}
+.menu-toggle:hover {
+    color: var(--accent);
+}
+.close-menu {
+    display: none;
+}
 
+/* --- CẬP NHẬT TRONG @media (max-width: 768px) --- */
+@media (max-width: 768px) {
+    /* Hiển thị nút Hamburger trên mobile */
+    .menu-toggle {
+        display: block; 
+    }
+
+    /* Biến nav-menu thành Sidebar trượt từ bên phải vào */
+    .nav-menu {
+        display: flex !important; /* Ghi đè thuộc tính display:none cũ */
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: -100%; /* Giấu menu hoàn toàn về bên phải */
+        width: 250px;
+        height: 100vh;
+        background-color: var(--white);
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        padding: 60px 20px 20px 20px;
+        gap: 20px;
+        transition: right 0.4s ease-in-out; /* Hiệu ứng trượt mượt mà */
+        z-index: 2999;
+    }
+
+    /* Khi menu có class .open thì trượt ra màn hình */
+    .nav-menu.open {
+        right: 0;
+    }
+
+    /* Định dạng nút bấm đóng "X" bên trong menu mobile */
+    .close-menu {
+        display: block;
+        position: absolute;
+        top: 15px;
+        left: 20px;
+        font-size: 22px;
+        color: var(--text-dark);
+        cursor: pointer;
+        list-style: none;
+    }
+    .close-menu:hover {
+        color: var(--accent);
+    }
+
+    .nav-item a {
+        display: block;
+        width: 100%;
+        border-radius: 8px;
+        padding: 12px 20px;
+    }
+}
         /* CONTAINER LAYOUT */
         main {
             max-width: 1200px;
@@ -425,19 +491,26 @@
 <body>
 
     <header>
-        <nav class="navbar">
-            <a class="logo" onclick="navigateTo('home')">
-                <i class="fa-solid fa-graduation-cap"></i> HMB <span>Agency</span>
-            </a>
-            <ul class="nav-menu">
-                <li class="nav-item active" id="menu-home"><a onclick="navigateTo('home')">Trang Chủ</a></li>
-                <li class="nav-item" id="menu-pronunciation"><a onclick="navigateTo('pronunciation')">Phát Âm (IPA)</a></li>
-                <li class="nav-item" id="menu-vocabulary"><a onclick="navigateTo('vocabulary')">Từ Vựng</a></li>
-                <li class="nav-item" id="menu-communication"><a onclick="navigateTo('communication')">Giao Tiếp</a></li>
-                <li class="nav-item" id="menu-practice"><a onclick="navigateTo('practice')">Luyện Tập</a></li>
-            </ul>
-        </nav>
-    </header>
+    <nav class="navbar">
+        <a class="logo" onclick="navigateTo('home')">
+            <i class="fa-solid fa-graduation-cap"></i> HMB <span>Agency</span>
+        </a>
+        
+        <div class="menu-toggle" id="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <ul class="nav-menu" id="nav-menu-list">
+            <li class="close-menu" onclick="toggleMobileMenu()"><i class="fa-solid fa-xmark"></i></li>
+            
+            <li class="nav-item active" id="menu-home"><a onclick="navigateTo('home'); closeMobileMenu();">Trang Chủ</a></li>
+            <li class="nav-item" id="menu-pronunciation"><a onclick="navigateTo('pronunciation'); closeMobileMenu();">Phát Âm (IPA)</a></li>
+            <li class="nav-item" id="menu-vocabulary"><a onclick="navigateTo('vocabulary'); closeMobileMenu();">Từ Vựng</a></li>
+            <li class="nav-item" id="menu-communication"><a onclick="navigateTo('communication'); closeMobileMenu();">Giao Tiếp</a></li>
+            <li class="nav-item" id="menu-practice"><a onclick="navigateTo('practice'); closeMobileMenu();">Luyện Tập</a></li>
+        </ul>
+    </nav>
+</header>
 
     <main>
         
@@ -771,6 +844,32 @@
     </footer>
 
     <script>
+        // Thêm đoạn này vào bên trong thẻ <script> có sẵn của bạn
+
+// Hàm bật/tắt (Toggle) trạng thái menu mobile
+function toggleMobileMenu() {
+    const menu = document.getElementById('nav-menu-list');
+    menu.classList.toggle('open');
+}
+
+// Hàm chủ động đóng menu sau khi người dùng chọn tab thành công
+function closeMobileMenu() {
+    const menu = document.getElementById('nav-menu-list');
+    menu.classList.remove('open');
+}
+
+// (Tùy chọn) Đóng menu khi bấm trượt ra vùng trống ngoài màn hình mobile
+document.addEventListener('click', function(event) {
+    const menu = document.getElementById('nav-menu-list');
+    const toggleBtn = document.getElementById('mobile-menu-btn');
+    
+    // Nếu menu đang mở và bấm ra ngoài khu vực menu/nút kích hoạt thì đóng menu
+    if (menu.classList.contains('open') && 
+        !menu.contains(event.target) && 
+        !toggleBtn.contains(event.target)) {
+        closeMobileMenu();
+    }
+});
         // BANK CÂU HỎI TIẾNG ANH ĐỘC LẬP CHO BÀI 1 (ĐỦ ĐÚNG 30 CÂU)
         const quiz1Questions = [
             { id: 1, text: "Which word contains the long vowel sound /i:/ as in 'sleep'?", hasAudio: true, audioWord: "see", options: [{text:"see",isCorrect:true},{text:"sit",isCorrect:false},{text:"ten",isCorrect:false},{text:"bad",isCorrect:false}] },
