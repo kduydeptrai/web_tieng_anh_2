@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMB Agency - Giải pháp số toàn diện</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #0D47A1;
+            --primary-light: #1E88E5;
+            --accent: #FF9800;
+            --accent-hover: #E68A00;
+            --white: #FFFFFF;
+            --bg-light: #F5F7FA;
+            --text-dark: #212121;
+            --text-muted: #666666;
+            --border-color: #E0E0E0;
+            --success: #4CAF50;
+            --unvoiced-bg: #ECEFF1;
+            --unvoiced-text: #455A64;
+            --voiced-bg: #E8F5E9;
+            --voiced-text: #2E7D32;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 14px;
+            padding: 10px 15px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-item a:hover, .nav-item.active a {
+            color: var(--white);
+            background-color: var(--primary);
+        }
+
+        /* CONTAINER LAYOUT */
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            min-height: 650px;
+        }
+
+        .page-section { display: none; }
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 152, 0, 0.3);
+        }
+
+        .btn:hover { background-color: var(--accent-hover); }
+
+        /* TRANG 1: TRANG CHỦ */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            margin-bottom: 40px;
+        }
+
+        .hero-text { flex: 1; }
+        .hero-text h1 { font-size: 36px; color: var(--primary); margin-bottom: 15px; line-height: 1.3; }
+        .hero-text p { color: var(--text-muted); margin-bottom: 25px; font-size: 16px; }
+        .hero-media { flex: 1; display: flex; flex-direction: column; gap: 15px; align-items: center; }
+
+        .hero-image-box {
+            width: 100%;
+            max-width: 400px;
+            height: 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--primary-light);
+            box-shadow: 0 6px 20px rgba(13, 71, 161, 0.08);
+        }
+
+        .hero-src-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-box { width: 100%; max-width: 400px; background: #000; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .video-placeholder {
+            width: 100%; height: 180px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500') center/cover; cursor: pointer;
+        }
+        .video-placeholder i { font-size: 40px; color: var(--accent); margin-bottom: 8px; }
+
+        .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin: 30px 0; }
+        .roadmap-card { background: white; padding: 30px 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.02); position: relative; }
+        .roadmap-step {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--accent); color: white;
+            width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;
+        }
+        .roadmap-card i { font-size: 32px; color: var(--primary); margin: 15px 0; }
+        .counter-box { background: var(--primary); color: white; padding: 20px; border-radius: 12px; text-align: center; margin-top: 30px; }
+        .counter-num { font-size: 30px; font-weight: 700; color: var(--accent); }
+
+        /* TRANG 2: PHÁT ÂM (IPA) */
+        .ipa-container { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02); }
+        .ipa-group-title { font-size: 18px; font-weight: 700; padding: 10px 15px; border-radius: 6px; margin: 25px 0 15px 0; }
+        .v-title { background: #E3F2FD; color: #0D47A1; }
+        .c-title { background: #FFF3E0; color: #E68A00; }
+        .ipa-sub-header { font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; padding-left: 5px; border-left: 3px solid var(--accent); padding-left: 8px; }
+        .ipa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+        
+        .ipa-card {
+            background: var(--bg-light); border: 2px solid var(--border-color); border-radius: 10px;
+            padding: 22px 10px; text-align: center; cursor: pointer; transition: all 0.2s ease-in-out; position: relative;
+        }
+        .ipa-card:hover { border-color: var(--primary); background: #FFFDE7; transform: translateY(-3px); box-shadow: 0 5px 12px rgba(13,71,161,0.08); }
+        .ipa-sym { font-size: 26px; font-weight: 700; color: var(--primary); display: block; }
+        .ipa-word { font-size: 13px; color: var(--text-muted); }
+        .ipa-badge { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); font-size: 8px; padding: 1px 5px; border-radius: 6px; font-weight: bold; }
+        
+        .unvoiced .ipa-badge { background: var(--unvoiced-bg); color: var(--unvoiced-text); }
+        .voiced .ipa-badge { background: var(--voiced-bg); color: var(--voiced-text); }
+        .ipa-card.special-focus { border: 2px dashed var(--accent); background: #FFF9C4; }
+
+        /* TRANG 3: TỪ VỰNG */
+        .vocab-info-bar { background: #FFF3E0; border-left: 4px solid var(--accent); padding: 15px; border-radius: 4px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+        .vocab-row { display: flex; flex-direction: column; gap: 35px; }
+        .vocab-block { background: white; border-radius: 16px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); border: 1px solid var(--border-color); }
+        .vocab-block-title { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 20px; border-bottom: 2px solid var(--bg-light); padding-bottom: 10px; }
+        .flip-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+        .flip-box { background-color: transparent; height: 180px; perspective: 1000px; cursor: pointer; }
+        .flip-box-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flip-box.flipped .flip-box-inner { transform: rotateY(180deg); }
+        .flip-front, .flip-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 15px; }
+        .flip-front { background-color: var(--white); border: 1px solid var(--border-color); }
+        .flip-img-placeholder { width: 60px; height: 60px; background: #E8EAF6; border-radius: 50%; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 24px; }
+        .flip-hint-text { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-top: 5px; }
+        .flip-back { background-color: var(--primary); color: white; transform: rotateY(180deg); }
+        .flip-back h4 { font-size: 20px; margin-bottom: 4px; }
+        .flip-back p { font-size: 13px; color: #E3F2FD; }
+        .vocab-audio-btn { background: rgba(255,255,255,0.2); border: none; color: white; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; margin-top: 8px; }
+
+        /* TRANG 4: GIAO TIẾP */
+        .comm-card { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.01); margin-bottom: 20px; }
+        .comm-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; background: var(--bg-light); padding: 15px; border-radius: 8px; }
+        .lottie-placeholder { width: 50px; height: 50px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; }
+        .speed-control-box { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-top: 5px; }
+        .badge-speed { background: var(--accent); color: white; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .chat-dialogue { border-left: 3px solid var(--primary-light); padding-left: 15px; margin: 20px 0; }
+        .chat-line { margin-bottom: 15px; }
+        .chat-speaker { font-weight: 700; color: var(--primary); }
+        .chat-translation { color: var(--text-muted); font-size: 14px; }
+        .context-note { background: #E8F5E9; border-radius: 6px; padding: 12px; font-size: 14px; color: #1B5E20; }
+
+        /* TRANG 5: LUYỆN TẬP */
+        .quiz-toggle-container { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; }
+        .quiz-tab-btn { padding: 10px 20px; border: 2px solid var(--primary); background: transparent; color: var(--primary); font-weight: 600; border-radius: 20px; cursor: pointer; transition: all 0.3s; }
+        .quiz-tab-btn.active, .quiz-tab-btn:hover { background: var(--primary); color: white; }
+        .quiz-card-wrapper { background: white; border-radius: 16px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.02); }
+        .quiz-panel { display: none; }
+        .quiz-panel.active { display: block; }
+        
+        .question-item { margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px dashed var(--border-color); }
+        .question-text { font-weight: 600; font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .quiz-audio-trigger { background: var(--primary); color: white; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+        .quiz-audio-trigger:hover { background: var(--primary-light); }
+        .quiz-img-icon { background: #E8EAF6; color: var(--primary); width: 35px; height: 35px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+        
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .option-label { background: var(--bg-light); border: 1px solid var(--border-color); padding: 12px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background 0.2s; }
+        .option-label:hover { background: #E3F2FD; }
+        .option-label input { accent-color: var(--primary); }
+        .score-output { display: none; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: center; font-size: 16px; font-weight: 600; background: #E8F5E9; color: #2E7D32; }
+        
+        .feedback-box { margin-top: 40px; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.01); border: 1px solid var(--border-color); }
+        .form-element { margin-bottom: 15px; }
+        .form-element label { display: block; margin-bottom: 5px; font-weight: 500; font-size: 14px;}
+        .form-element input, .form-element textarea { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; outline: none; }
+
+        /* AI CHATBOX FIXED */
+        .chat-widget-toggle { position: fixed; bottom: 25px; right: 25px; background: var(--primary); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; cursor: pointer; box-shadow: 0 4px 12px rgba(13, 71, 161, 0.3); z-index: 2000; }
+        .chat-widget-box { position: fixed; bottom: 85px; right: 25px; width: 300px; height: 380px; background: white; border-radius: 12px; box-shadow: 0 5px 25px rgba(0,0,0,0.1); display: none; flex-direction: column; overflow: hidden; z-index: 2000; border: 1px solid var(--border-color); }
+        .chat-widget-box.active { display: flex; }
+        .chat-widget-header { background: var(--primary); color: white; padding: 12px; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+        .chat-widget-body { flex: 1; padding: 12px; overflow-y: auto; font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
+        .chat-bubble { padding: 8px 12px; border-radius: 8px; max-width: 85%; }
+        .chat-bubble.bot { background: var(--bg-light); align-self: flex-start; }
+        .chat-bubble.user { background: var(--primary-light); color: white; align-self: flex-end; }
+        .chat-widget-footer { display: flex; border-top: 1px solid var(--border-color); padding: 8px; }
+        .chat-widget-footer input { flex: 1; border: 1px solid var(--border-color); padding: 6px; border-radius: 4px; outline: none; }
+        .chat-widget-footer button { background: var(--accent); color: white; border: none; padding: 0 12px; margin-left: 4px; border-radius: 4px; cursor: pointer; }
+
+        /* HMB AGENCY NEW FOOTER STYLES */
+        .hmb-footer {
+            background-color: #111827;
+            color: #F3F4F6;
+            padding: 50px 20px 25px 20px;
+            margin-top: 60px;
+        }
+
+        .hmb-footer .footer-top {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding-bottom: 35px;
+            border-bottom: 1px solid #374151;
+        }
+
+        .hmb-footer .footer-brand {
+            flex: 1;
+            min-width: 280px;
+            max-width: 550px;
+        }
+
+        .hmb-footer .footer-brand h2 {
+            color: var(--accent);
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .hmb-footer .footer-brand p {
+            font-size: 14px;
+            color: #9CA3AF;
+            line-height: 1.7;
+        }
+
+        .hmb-footer .footer-contact {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            min-width: 280px;
+        }
+
+        .hmb-footer .contact-block {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .hmb-footer .contact-block span {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #9CA3AF;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hmb-footer .contact-block span i {
+            color: var(--accent);
+            font-size: 14px;
+        }
+
+        .hmb-footer .contact-block a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .hmb-footer .contact-block a:hover {
+            color: var(--primary-light);
+        }
+
+        .hmb-footer .footer-bottom {
+            max-width: 1200px;
+            margin: 25px auto 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #9CA3AF;
+        }
+
+        .hmb-footer .back-to-top {
+            color: var(--white);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .hmb-footer .back-to-top:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; padding: 20px; }
+            .options-grid { grid-template-columns: 1fr; }
+            .nav-menu { display: none; } 
+            .ipa-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .flip-container { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .flip-box { height: 150px; }
+            
+            /* Footer mobile layout */
+            .hmb-footer .footer-top {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .hmb-footer .footer-contact {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .hmb-footer .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a class="logo" onclick="navigateTo('home')">
+                <i class="fa-solid fa-graduation-cap"></i> HMB <span>Agency</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item active" id="menu-home"><a onclick="navigateTo('home')">Trang Chủ</a></li>
+                <li class="nav-item" id="menu-pronunciation"><a onclick="navigateTo('pronunciation')">Phát Âm (IPA)</a></li>
+                <li class="nav-item" id="menu-vocabulary"><a onclick="navigateTo('vocabulary')">Từ Vựng</a></li>
+                <li class="nav-item" id="menu-communication"><a onclick="navigateTo('communication')">Giao Tiếp</a></li>
+                <li class="nav-item" id="menu-practice"><a onclick="navigateTo('practice')">Luyện Tập</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section id="view-home" class="page-section active">
+            <div class="hero">
+                <div class="hero-text">
+                    <h1>Chinh phục tiếng Anh<br>từ con số 0</h1>
+                    <p>Nền tảng tự học tiếng Anh được phát triển bởi HMB Agency giúp người mất gốc xây dựng lại căn bản một cách chủ động, dễ dàng, thuận tiện và hoàn toàn miễn phí.</p>
+                    <button class="btn" onclick="navigateTo('pronunciation')">Học chủ động - Miễn phí ngay</button>
+                </div>
+                <div class="hero-media">
+                    <div class="hero-image-box" title="Ulearn Hub Student Learning">
+                        <img src="https://hcct.edu.vn/wp-content/uploads/2022/03/hcct-nslamkg3-2022a1.jpg" alt="Student learning with English letters flying out" class="hero-src-img">
+                    </div>
+                    <div class="video-box">
+                        <div class="video-placeholder" onclick="alert('Kịch bản Video Veo 3 (20s):\n- 3s đầu: Cảnh bối rối sợ hãi khi mất gốc.\n- 7s giữa: Giao diện học trực quan sinh động.\n- 10s cuối: Lấy lại sự tự tin nói tiếng Anh trôi chảy!')">
+                            <i class="fa-solid fa-play-circle"></i>
+                            <span style="font-size:13px;">Video giới thiệu lộ trình (20s)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Lộ Trình Lấy Lại Gốc</h2>
+            <div class="roadmap-grid">
+                <div class="roadmap-card">
+                    <div class="roadmap-step">1</div><i class="fa-solid fa-volume-high"></i>
+                    <h3>Phát Âm IPA</h3><p style="font-size:13px; color:var(--text-muted);">Chuẩn hóa 44 âm tiết cơ bản kèm khẩu hình.</p>
+                </div>
+                <div class="roadmap-card">
+                    <div class="roadmap-step">2</div><i class="fa-solid fa-images"></i>
+                    <h3>Từ Vựng</h3><p style="font-size:13px; color:var(--text-muted);">Ghi nhớ qua Flashcard hình ảnh thông dụng.</p>
+                </div>
+                <div class="roadmap-card">
+                    <div class="roadmap-step">3</div><i class="fa-solid fa-comments"></i>
+                    <h3>Giao Tiếp</h3><p style="font-size:13px; color:var(--text-muted);">Phản xạ hội thoại thực tế tốc độ chậm.</p>
+                </div>
+                <div class="roadmap-card">
+                    <div class="roadmap-step">4</div><i class="fa-solid fa-circle-check"></i>
+                    <h3>Luyện Tập</h3><p style="font-size:13px; color:var(--text-muted);">Quiz chấm điểm tức thì tạo động lực.</p>
+                </div>
+            </div>
+
+            <div class="counter-box">
+                <p style="font-size:15px;">Đã có <span class="counter-num" id="user-counter">14,250</span> người truy cập cùng bạn học tập hôm nay</p>
+            </div>
+        </section>
+
+        <section id="view-pronunciation" class="page-section">
+            <h2 class="section-title">Chuẩn Hóa Âm Tiết IPA (Đầy Đủ 44 Âm)</h2>
+            
+            <div class="ipa-container">
+                <div class="ipa-group-title v-title"><i class="fa-solid fa-comment-dots"></i> VOWELS (Nguyên âm)</div>
+                <div class="ipa-sub-header">Nguyên âm đơn (Monophthongs - 12 âm)</div>
+                <div class="ipa-grid">
+                    <div class="ipa-card" onclick="triggerIpaSpeech('see', 'Miệng cười rộng kéo dài âm.')"><span class="ipa-sym">i:</span><span class="ipa-word">s<u>ee</u></span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('sit', 'Miệng lỏng, bật âm ngắn dứt khoát.')"><span class="ipa-sym">ɪ</span><span class="ipa-word">s<u>i</u>t</span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('good', 'Môi hơi tròn nhẹ, đẩy hơi ngắn.')"><span class="ipa-sym">ʊ</span><span class="ipa-word">g<u>oo</u>d</span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('two', 'Môi tròn bẹt chu ra trước, kéo dài.')"><span class="ipa-sym">u:</span><span class="ipa-word">tw<u>o</u></span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('ten', 'Mở miệng ngang tự nhiên, hạ lưỡi nhẹ.')"><span class="ipa-sym">e</span><span class="ipa-word">t<u>e</u>n</span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('about', 'Âm Ơ lười, thả lỏng toàn bộ cơ miệng.')"><span class="ipa-sym">ə</span><span class="ipa-word"><u>a</u>bout</span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('girl', 'Mở miệng tự nhiên, hơi cong đầu lưỡi lên.')"><span class="ipa-sym">ɜ:</span><span class="ipa-word">g<u>ir</u>l</span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('four', 'Tròn môi chu ra trước, hạ thấp lưỡi.')"><span class="ipa-sym">ɔ:</span><span class="ipa-word">f<u>ou</u>r</span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('bad', 'Mở miệng rộng hết cỡ theo cả 2 chiều.')"><span class="ipa-sym">æ</span><span class="ipa-word">b<u>a</u>d</span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('cup', 'Mở miệng hẹp theo chiều dọc, dứt khoát.')"><span class="ipa-sym">ʌ</span><span class="ipa-word">c<u>u</u>p</span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('far', 'Mở miệng rộng tự nhiên như khám họng.')"><span class="ipa-sym">ɑ:</span><span class="ipa-word">f<u>a</u>r</span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('on', 'Mở miệng dọc, môi hơi bo tròn nhẹ.')"><span class="ipa-sym">ɒ</span><span class="ipa-word"><u>o</u>n</span></div>
+                </div>
+
+                <div class="ipa-sub-header" style="margin-top:20px;">Nguyên âm đôi (Diphthongs - 8 âm)</div>
+                <div class="ipa-grid">
+                    <div class="ipa-card" onclick="triggerIpaSpeech('here', 'Trượt mượt mà từ âm /ɪ/ sang âm /ə/.')"><span class="ipa-sym">ɪə</span><span class="ipa-word">h<u>ere</u></span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('day', 'Trượt mượt mà từ âm /e/ sang âm /ɪ/.')"><span class="ipa-sym">eɪ</span><span class="ipa-word">d<u>ay</u></span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('tour', 'Trượt mượt mà từ âm /ʊ/ sang âm /ə/.')"><span class="ipa-sym">ʊə</span><span class="ipa-word">t<u>our</u></span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('boy', 'Trượt mượt mà từ âm /ɔ:/ sang âm /ɪ/.')"><span class="ipa-sym">ɔɪ</span><span class="ipa-word">b<u>oy</u></span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('no', 'Trượt mượt mà từ âm /ə/ sang âm /ʊ/.')"><span class="ipa-sym">əʊ</span><span class="ipa-word">n<u>o</u></span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('there', 'Trượt mượt mà từ âm /e/ sang âm /ə/.')"><span class="ipa-sym">eə</span><span class="ipa-word">th<u>ere</u></span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('my', 'Trượt mượt mà từ âm /ɑ:/ sang âm /ɪ/.')"><span class="ipa-sym">aɪ</span><span class="ipa-word">m<u>y</u></span></div>
+                    <div class="ipa-card" onclick="triggerIpaSpeech('how', 'Trượt mượt mà từ âm /ɑ:/ sang âm /ʊ/.')"><span class="ipa-sym">aʊ</span><span class="ipa-word">h<u>ow</u></span></div>
+                </div>
+
+                <div class="ipa-group-title c-title" style="margin-top:35px;"><i class="fa-solid fa-tooth"></i> CONSONANTS (Phụ âm)</div>
+                <div class="ipa-grid">
+                    <div class="ipa-card unvoiced" onclick="triggerIpaSpeech('pen', 'Mím chặt môi bật hơi, cổ họng không rung.')"><span class="ipa-badge">Vô thanh</span><span class="ipa-sym">p</span><span class="ipa-word"><u>p</u>en</span></div>
+                    <div class="ipa-card voiced" onclick="triggerIpaSpeech('bad', 'Mím chặt môi, bật hơi làm rung cổ họng.')"><span class="ipa-badge">Hữu thanh</span><span class="ipa-sym">b</span><span class="ipa-word"><u>b</u>ad</span></div>
+                    <div class="ipa-card unvoiced" onclick="triggerIpaSpeech('tea', 'Đầu lưỡi chạm nướu răng trên bật hơi mạnh.')"><span class="ipa-badge">Vô thanh</span><span class="ipa-sym">t</span><span class="ipa-word"><u>t</u>ea</span></div>
+                    <div class="ipa-card voiced" onclick="triggerIpaSpeech('did', 'Đầu lưỡi chạm nướu răng trên làm rung cổ.')"><span class="ipa-badge">Hữu thanh</span><span class="ipa-sym">d</span><span class="ipa-word"><u>d</u>id</span></div>
+                    <div class="ipa-card unvoiced" onclick="triggerIpaSpeech('chin', 'Chu môi, bật hơi mạnh luồng khí bật ra.')"><span class="ipa-badge">Vô thanh</span><span class="ipa-sym">tʃ</span><span class="ipa-word"><u>ch</u>in</span></div>
+                    <div class="ipa-card voiced" onclick="triggerIpaSpeech('job', 'Chu môi, vừa bật hơi vừa làm rung cổ họng.')"><span class="ipa-badge">Hữu thanh</span><span class="ipa-sym">dʒ</span><span class="ipa-word"><u>j</u>ob</span></div>
+                    <div class="ipa-card unvoiced" onclick="triggerIpaSpeech('cat', 'Hạ cuống lưỡi chặn hơi bật khạc nhẹ ở cổ.')"><span class="ipa-badge">Vô thanh</span><span class="ipa-sym">k</span><span class="ipa-word"><u>c</u>at</span></div>
+                    <div class="ipa-card voiced" onclick="triggerIpaSpeech('get', 'Hạ cuống lưỡi chặn hơi bật rung cổ họng.')"><span class="ipa-badge">Hữu thanh</span><span class="ipa-sym">g</span><span class="ipa-word"><u>g</u>et</span></div>
+                    
+                    <div class="ipa-card unvoiced" onclick="triggerIpaSpeech('fall', 'Răng cửa trên chạm môi dưới, thổi hơi qua kẽ.')"><span class="ipa-badge">Vô thanh</span><span class="ipa-sym">f</span><span class="ipa-word"><u>f</u>all</span></div>
+                    <div class="ipa-card voiced" onclick="triggerIpaSpeech('voice', 'Răng trên chạm môi dưới, thổi rung cổ họng.')"><span class="ipa-badge">Hữu thanh</span><span class="ipa-sym">v</span><span class="ipa-word"><u>v</u>oice</span></div>
+                    <div class="ipa-card unvoiced special-focus" onclick="triggerIpaSpeech('thin', 'Đặt nhẹ đầu lưỡi giữa răng cửa, thổi hơi mạnh.')"><span class="ipa-badge">Thổi hơi</span><span class="ipa-sym">θ</span><span class="ipa-word"><u>th</u>in</span></div>
+                    <div class="ipa-card voiced special-focus" onclick="triggerIpaSpeech('this', 'Đặt nhẹ đầu lưỡi giữa răng cửa, làm rung cổ.')"><span class="ipa-badge">Rung cổ</span><span class="ipa-sym">ð</span><span class="ipa-word"><u>th</u>is</span></div>
+                    <div class="ipa-card unvoiced" onclick="triggerIpaSpeech('see', 'Khép răng xì hơi nhẹ đều qua kẽ răng.')"><span class="ipa-badge">Vô thanh</span><span class="ipa-sym">s</span><span class="ipa-word"><u>s</u>ee</span></div>
+                    <div class="ipa-card voiced" onclick="triggerIpaSpeech('zoo', 'Khép răng xì hơi đều kết hợp rung cổ họng.')"><span class="ipa-badge">Hữu thanh</span><span class="ipa-sym">z</span><span class="ipa-word"><u>z</u>oo</span></div>
+                    <div class="ipa-card unvoiced" onclick="triggerIpaSpeech('she', 'Chu tròn môi, đẩy luồng hơi mạnh (như xi tè).')"><span class="ipa-badge">Vô thanh</span><span class="ipa-sym">ʃ</span><span class="ipa-word"><u>sh</u>e</span></div>
+                    <div class="ipa-card voiced" onclick="triggerIpaSpeech('vision', 'Chu tròn môi, đẩy hơi đồng thời rung cổ.')"><span class="ipa-badge">Hữu thanh</span><span class="ipa-sym">ʒ</span><span class="iu">vi<u>si</u>on</span></div>
+                    
+                    <div class="ipa-card voiced" onclick="triggerIpaSpeech('man', 'Mím môi, đẩy luồng âm thanh vang lên mũi.')"><span class="ipa-badge">Hữu thanh</span><span class="ipa-sym">m</span><span class="ipa-word"><u>m</u>an</span></div>
+                    <div class="ipa-card voiced" onclick="triggerIpaSpeech('now', 'Đầu lưỡi chạm nướu răng trên, đẩy âm lên mũi.')"><span class="ipa-badge">Hữu thanh</span><span class="ipa-sym">n</span><span class="ipa-word"><u>n</u>ow</span></div>
+                    <div class="ipa-card voiced" onclick="triggerIpaSpeech('sing', 'Hạ cuống lưỡi chặn âm, vang âm lên mũi.')"><span class="ipa-badge">Hữu thanh</span><span class="ipa-sym">ŋ</span><span class="ipa-word">si<u>ng</u></span></div>
+                    <div class="ipa-card unvoiced" onclick="triggerIpaSpeech('hat', 'Mở miệng thở nhẹ ra hơi như đang kiệt sức.')"><span class="ipa-badge">Vô thanh</span><span class="ipa-sym">h</span><span class="ipa-word"><u>h</u>at</span></div>
+                    <div class="ipa-card voiced" onclick="triggerIpaSpeech('leg', 'Đầu lưỡi chạm nướu răng trên, âm thoát 2 bên.')"><span class="ipa-badge">Hữu thanh</span><span class="ipa-sym">l</span><span class="ipa-word"><u>l</u>eg</span></div>
+                    <div class="ipa-card voiced" onclick="triggerIpaSpeech('red', 'Môi hơi chu tròn, cong lưỡi sâu vào trong.')"><span class="ipa-badge">Hữu thanh</span><span class="ipa-sym">r</span><span class="ipa-word"><u>r</u>ed</span></div>
+                    <div class="ipa-card voiced" onclick="triggerIpaSpeech('wet', 'Tròn môi chu ra rồi mở nhanh miệng ngang.')"><span class="ipa-badge">Hữu thanh</span><span class="ipa-sym">w</span><span class="ipa-word"><u>w</u>et</span></div>
+                    <div class="ipa-card voiced" onclick="triggerIpaSpeech('yes', 'Mở miệng như âm /ɪ/ rồi ép cuống lưỡi đẩy hơi.')"><span class="ipa-badge">Hữu thanh</span><span class="ipa-sym">j</span><span class="ipa-word"><u>y</u>es</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-vocabulary" class="page-section">
+            <h2 class="section-title">Học Qua Hình Ảnh (Flashcards)</h2>
+            <div class="vocab-info-bar">
+                <div><i class="fa-solid fa-store"></i> <strong>Tích hợp WooCommerce:</strong> Gói từ vựng cơ bản thông dụng giá <span style="color:var(--accent); font-weight:bold;">0đ</span> đã mở khóa hoàn toàn để hệ thống lưu tiến trình học.</div>
+                <span style="background:var(--success); color:white; padding:3px 10px; font-size:11px; border-radius:10px; font-weight:bold;">Đang Lưu Tiến Trình</span>
+            </div>
+
+            <div class="vocab-row">
+                <div class="vocab-block">
+                    <div class="vocab-block-title"><i class="fa-solid fa-people-roof"></i> Chủ đề: Gia đình (Family)</div>
+                    <div class="flip-container">
+                        <div class="flip-box" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-box-inner">
+                                <div class="flip-front"><div class="flip-img-placeholder"><i class="fa-solid fa-user"></i></div><p class="flip-hint-text">Bấm để lật xem từ</p></div>
+                                <div class="flip-back"><h4>Father</h4><p>/ˈfɑːðə(r)/</p><p style="margin-top:5px;">Nghĩa: Cha / Bố</p><button class="vocab-audio-btn" onclick="event.stopPropagation(); runSpeech('Father')"><i class="fa-solid fa-volume-high"></i></button></div>
+                            </div>
+                        </div>
+                        <div class="flip-box" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-box-inner">
+                                <div class="flip-front"><div class="flip-img-placeholder"><i class="fa-solid fa-user-dress"></i></div><p class="flip-hint-text">Bấm để lật xem từ</p></div>
+                                <div class="flip-back"><h4>Mother</h4><p>/ˈmʌðə(r)/</p><p style="margin-top:5px;">Nghĩa: Mẹ</p><button class="vocab-audio-btn" onclick="event.stopPropagation(); runSpeech('Mother')"><i class="fa-solid fa-volume-high"></i></button></div>
+                            </div>
+                        </div>
+                        <div class="flip-box" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-box-inner">
+                                <div class="flip-front"><div class="flip-img-placeholder"><i class="fa-solid fa-child"></i></div><p class="flip-hint-text">Bấm để lật xem từ</p></div>
+                                <div class="flip-back"><h4>Brother</h4><p>/ˈbrʌðə(r)/</p><p style="margin-top:5px;">Nghĩa: Anh / Em trai</p><button class="vocab-audio-btn" onclick="event.stopPropagation(); runSpeech('Brother')"><i class="fa-solid fa-volume-high"></i></button></div>
+                            </div>
+                        </div>
+                        <div class="flip-box" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-box-inner">
+                                <div class="flip-front"><div class="flip-img-placeholder"><i class="fa-solid fa-child-dress"></i></div><p class="flip-hint-text">Bấm để lật xem từ</p></div>
+                                <div class="flip-back"><h4>Sister</h4><p>/ˈsɪstə(r)/</p><p style="margin-top:5px;">Nghĩa: Chị / Em gái</p><button class="vocab-audio-btn" onclick="event.stopPropagation(); runSpeech('Sister')"><i class="fa-solid fa-volume-high"></i></button></div>
+                            </div>
+                        </div>
+                        <div class="flip-box" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-box-inner">
+                                <div class="flip-front"><div class="flip-img-placeholder"><i class="fa-solid fa-baby"></i></div><p class="flip-hint-text">Bấm để lật xem từ</p></div>
+                                <div class="flip-back"><h4>Baby</h4><p>/ˈbeɪbi/ </p><p style="margin-top:5px;">Nghĩa: Em bé / Trẻ sơ sinh</p><button class="vocab-audio-btn" onclick="event.stopPropagation(); runSpeech('Baby')"><i class="fa-solid fa-volume-high"></i></button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vocab-block">
+                    <div class="vocab-block-title"><i class="fa-solid fa-utensils"></i> Chủ đề: Nhà hàng (Restaurant)</div>
+                    <div class="flip-container">
+                        <div class="flip-box" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-box-inner">
+                                <div class="flip-front"><div class="flip-img-placeholder"><i class="fa-solid fa-book-open"></i></div><p class="flip-hint-text">Bấm để lật xem từ</p></div>
+                                <div class="flip-back"><h4>Menu</h4><p>/ˈmenjuː/</p><p style="margin-top:5px;">Nghĩa: Thực đơn</p><button class="vocab-audio-btn" onclick="event.stopPropagation(); runSpeech('Menu')"><i class="fa-solid fa-volume-high"></i></button></div>
+                            </div>
+                        </div>
+                        <div class="flip-box" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-box-inner">
+                                <div class="flip-front"><div class="flip-img-placeholder"><i class="fa-solid fa-bell"></i></div><p class="flip-hint-text">Bấm để lật xem từ</p></div>
+                                <div class="flip-back"><h4>Order</h4><p>/ˈɔːdə(r)/</p><p style="margin-top:5px;">Nghĩa: Gọi món / Đặt hàng</p><button class="vocab-audio-btn" onclick="event.stopPropagation(); runSpeech('Order')"><i class="fa-solid fa-volume-high"></i></button></div>
+                            </div>
+                        </div>
+                        <div class="flip-box" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-box-inner">
+                                <div class="flip-front"><div class="flip-img-placeholder"><i class="fa-solid fa-receipt"></i></div><p class="flip-hint-text">Bấm để lật xem từ</p></div>
+                                <div class="flip-back"><h4>Bill</h4><p>/bɪl/</p><p style="margin-top:5px;">Nghĩa: Hóa đơn</p><button class="vocab-audio-btn" onclick="event.stopPropagation(); runSpeech('Bill')"><i class="fa-solid fa-volume-high"></i></button></div>
+                            </div>
+                        </div>
+                        <div class="flip-box" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-box-inner">
+                                <div class="flip-front"><div class="flip-img-placeholder"><i class="fa-solid fa-pizza-slice"></i></div><p class="flip-hint-text">Bấm để lật xem từ</p></div>
+                                <div class="flip-back"><h4>Delicious</h4><p>/dɪˈlɪʃəs/</p><p style="margin-top:5px;">Nghĩa: Thơm ngon</p><button class="vocab-audio-btn" onclick="event.stopPropagation(); runSpeech('Delicious')"><i class="fa-solid fa-volume-high"></i></button></div>
+                            </div>
+                        </div>
+                        <div class="flip-box" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-box-inner">
+                                <div class="flip-front"><div class="flip-img-placeholder"><i class="fa-solid fa-burger"></i></div><p class="flip-hint-text">Bấm để lật xem từ</p></div>
+                                <div class="flip-back"><h4>Burger</h4><p>/ˈbɜːɡə(r)/</p><p style="margin-top:5px;">Nghĩa: Bánh mì kẹp / Thức ăn</p><button class="vocab-audio-btn" onclick="event.stopPropagation(); runSpeech('Burger')"><i class="fa-solid fa-volume-high"></i></button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vocab-block">
+                    <div class="vocab-block-title"><i class="fa-solid fa-briefcase"></i> Chủ đề: Công sở (Office)</div>
+                    <div class="flip-container">
+                        <div class="flip-box" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-box-inner">
+                                <div class="flip-front"><div class="flip-img-placeholder"><i class="fa-solid fa-user-tie"></i></div><p class="flip-hint-text">Bấm để lật xem từ</p></div>
+                                <div class="flip-back"><h4>Manager</h4><p>/ˈmænɪdʒə(r)/</p><p style="margin-top:5px;">Nghĩa: Người quản lý</p><button class="vocab-audio-btn" onclick="event.stopPropagation(); runSpeech('Manager')"><i class="fa-solid fa-volume-high"></i></button></div>
+                            </div>
+                        </div>
+                        <div class="flip-box" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-box-inner">
+                                <div class="flip-front"><div class="flip-img-placeholder"><i class="fa-solid fa-desktop"></i></div><p class="flip-hint-text">Bấm để lật xem từ</p></div>
+                                <div class="flip-back"><h4>Computer</h4><p>/kəmˈpjuːtə(r)/</p><p style="margin-top:5px;">Nghĩa: Máy tính</p><button class="vocab-audio-btn" onclick="event.stopPropagation(); runSpeech('Computer')"><i class="fa-solid fa-volume-high"></i></button></div>
+                            </div>
+                        </div>
+                        <div class="flip-box" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-box-inner">
+                                <div class="flip-front"><div class="flip-img-placeholder"><i class="fa-solid fa-users"></i></div><p class="flip-hint-text">Bấm để lật xem từ</p></div>
+                                <div class="flip-back"><h4>Meeting</h4><p>/ˈmiːtɪŋ/</p><p style="margin-top:5px;">Nghĩa: Cuộc họp / Gặp mặt</p><button class="vocab-audio-btn" onclick="event.stopPropagation(); runSpeech('Meeting')"><i class="fa-solid fa-volume-high"></i></button></div>
+                            </div>
+                        </div>
+                        <div class="flip-box" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-box-inner">
+                                <div class="flip-front"><div class="flip-img-placeholder"><i class="fa-solid fa-handshake"></i></div><p class="flip-hint-text">Bấm để lật xem từ</p></div>
+                                <div class="flip-back"><h4>Colleague</h4><p>/ˈkɒliːɡ/</p><p style="margin-top:5px;">Nghĩa: Đồng nghiệp</p><button class="vocab-audio-btn" onclick="event.stopPropagation(); runSpeech('Colleague')"><i class="fa-solid fa-volume-high"></i></button></div>
+                            </div>
+                        </div>
+                        <div class="flip-box" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-box-inner">
+                                <div class="flip-front"><div class="flip-img-placeholder"><i class="fa-solid fa-table"></i></div><p class="flip-hint-text">Bấm để lật xem từ</p></div>
+                                <div class="flip-back"><h4>Desk</h4><p>/desk/</p><p style="margin-top:5px;">Nghĩa: Bàn làm việc</p><button class="vocab-audio-btn" onclick="event.stopPropagation(); runSpeech('Desk')"><i class="fa-solid fa-volume-high"></i></button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-communication" class="page-section">
+            <h2 class="section-title">Phản Xạ Thực Tế</h2>
+            <div class="comm-card">
+                <div class="comm-header">
+                    <div class="lottie-placeholder"><i class="fa-solid fa-user-friends"></i></div>
+                    <div>
+                        <h3 style="font-size:16px; color:var(--primary);">Bài 1: Chào hỏi cơ bản (Greeting)</h3>
+                        <div class="speed-control-box">
+                            <i class="fa-solid fa-play-circle" style="color:var(--primary); font-size:16px; cursor:pointer;" onclick="runDialogue()"></i>
+                            <span>Tốc độ phát Audio: <span class="badge-speed">0.75x</span> (Hỗ trợ người mất gốc)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-dialogue">
+                    <div class="chat-line">
+                        <span class="chat-speaker">Alex:</span> Hello! How are you today? 
+                        <i class="fa-solid fa-volume-low" style="cursor:pointer; color:var(--primary-light)" onclick="runSpeech('Hello, how are you today?')"></i>
+                        <div class="chat-translation">(Xin chào! Hôm nay bạn khỏe không?)</div>
+                    </div>
+                    <div class="chat-line">
+                        <span class="chat-speaker">Ben:</span> Hi! I am doing great, thank you. And you?
+                        <i class="fa-solid fa-volume-low" style="cursor:pointer; color:var(--primary-light)" onclick="runSpeech('Hi! I am doing great, thank you. And you?')"></i>
+                        <div class="chat-translation">(Chào bạn! Tôi khỏe, cảm ơn bạn. Còn bạn thì sao?)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-practice" class="page-section">
+            <h2 class="section-title">Hệ Thống Trắc Nghiệm Kiểm Tra Tức Thì</h2>
+            
+            <div class="quiz-toggle-container">
+                <button class="quiz-tab-btn active" id="tab-q1" onclick="toggleQuizPanel(1)">Bài 1: Phản Xạ Nhanh (30 Câu Tiếng Anh)</button>
+                <button class="quiz-tab-btn" id="tab-q2" onclick="toggleQuizPanel(2)">Bài 2: Tổng Hợp Đạt Chuẩn (40 Câu Tiếng Anh)</button>
+            </div>
+
+            <div class="quiz-card-wrapper">
+                <div id="panel-quiz-1" class="quiz-panel active">
+                    <form id="form-q1" onsubmit="evaluateQuizScore(event, 1, 30)">
+                        <div id="quiz-1-questions-container"></div>
+                        <button type="submit" class="btn" style="margin-top:20px;">Submit 30 Questions</button>
+                    </form>
+                    <div id="output-result-1" class="score-output"></div>
+                </div>
+
+                <div id="panel-quiz-2" class="quiz-panel">
+                    <form id="form-q2" onsubmit="evaluateQuizScore(event, 2, 40)">
+                        <div id="quiz-2-questions-container"></div>
+                        <button type="submit" class="btn" style="background-color:var(--primary); margin-top:20px;">Submit 40 Questions</button>
+                    </form>
+                    <div id="output-result-2" class="score-output"></div>
+                </div>
+            </div>
+
+            <div class="feedback-box">
+                <h3 style="font-size:16px; margin-bottom:15px; color:var(--primary);"><i class="fa-solid fa-edit"></i> Đóng góp ý kiến nâng cấp bài học</h3>
+                <form onsubmit="alert('Cảm ơn bạn! Phản hồi đóng góp đã được gửi về hệ thống Ulearn Hub.'); this.reset(); return false;">
+                    <div class="form-element"><label>Họ và tên của bạn:</label><input type="text" required placeholder="Nhập tên của bạn..."></div>
+                    <div class="form-element"><label>Ý kiến nhận xét về bài tập trắc nghiệm trên:</label><textarea rows="3" required placeholder="Nhận xét của bạn..."></textarea></div>
+                    <button type="submit" class="btn" style="padding: 7px 20px; font-size:13px;">Gửi phản hồi ngay</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="chat-widget-toggle" onclick="toggleChatWidget()"><i class="fa-solid fa-robot"></i></div>
+    <div class="chat-widget-box" id="chat-box-view">
+        <div class="chat-widget-header"><span>Trợ lý Phát âm Ulearn AI</span><i class="fa-solid fa-times" style="cursor:pointer" onclick="toggleChatWidget()"></i></div>
+        <div class="chat-widget-body" id="chat-msg-area">
+            <div class="chat-bubble bot">Xin chào! Mình là trợ lý AI. Hãy hỏi mình bất kì câu hỏi nào, ví dụ: "Âm /θ/ này đặt lưỡi thế nào?"</div>
+        </div>
+        <div class="chat-widget-footer">
+            <input type="text" id="chat-user-input" placeholder="Nhập câu hỏi tại đây...">
+            <button onclick="handleChatSubmit()">Gửi</button>
+        </div>
+    </div>
+
+    <footer class="hmb-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <h2>HMB AGENCY</h2>
+                <p>Đối tác thiết kế và phát triển giải pháp số toàn diện. Chúng tôi đồng hành cùng sự số hóa và nâng tầm nhận diện thương hiệu của bạn.</p>
+            </div>
+            <div class="footer-contact">
+                <div class="contact-block">
+                    <span><i class="fa-solid fa-phone"></i> Hotline</span>
+                    <a href="tel:0855555140">0855 555 140</a>
+                </div>
+                <div class="contact-block">
+                    <span><i class="fa-solid fa-envelope"></i> Email</span>
+                    <a href="mailto:hmb.agency.group@gmail.com">hmb.agency.group@gmail.com</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 <strong>HMB Agency</strong>. All rights reserved.</div>
+            <a onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="back-to-top">Về đầu trang <i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // BANK CÂU HỎI TIẾNG ANH ĐỘC LẬP CHO BÀI 1 (ĐỦ ĐÚNG 30 CÂU)
+        const quiz1Questions = [
+            { id: 1, text: "Which word contains the long vowel sound /i:/ as in 'sleep'?", hasAudio: true, audioWord: "see", options: [{text:"see",isCorrect:true},{text:"sit",isCorrect:false},{text:"ten",isCorrect:false},{text:"bad",isCorrect:false}] },
+            { id: 2, text: "Identify the word that has the short vowel sound /ɪ/:", hasAudio: true, audioWord: "sit", options: [{text:"sit",isCorrect:true},{text:"see",isCorrect:false},{text:"two",isCorrect:false},{text:"day",isCorrect:false}] },
+            { id: 3, text: "Who is the male parent in a family structure?", options: [{text:"father",isCorrect:true},{text:"mother",isCorrect:false},{text:"brother",isCorrect:false},{text:"sister",isCorrect:false}] },
+            { id: 4, text: "Who is the female parent in a family structure?", options: [{text:"mother",isCorrect:true},{text:"father",isCorrect:false},{text:"sister",isCorrect:false},{text:"manager",isCorrect:false}] },
+            { id: 5, text: "Which word has the vowel sound /ʊ/ as heard in 'foot'?", hasAudio: true, audioWord: "good", options: [{text:"good",isCorrect:true},{text:"two",isCorrect:false},{text:"far",isCorrect:false},{text:"on",isCorrect:false}] },
+            { id: 6, text: "Identify the long vowel sound /u:/ in the following words:", hasAudio: true, audioWord: "two", options: [{text:"two",isCorrect:true},{text:"cup",isCorrect:false},{text:"ten",isCorrect:false},{text:"bad",isCorrect:false}] },
+            { id: 7, text: "What paper do you look at to choose food at a restaurant?", options: [{text:"menu",isCorrect:true},{text:"bill",isCorrect:false},{text:"computer",isCorrect:false},{text:"workspace",isCorrect:false}] },
+            { id: 8, text: "When you request the waiter to bring your meal, you ________ your food.", options: [{text:"order",isCorrect:true},{text:"bill",isCorrect:false},{text:"meet",isCorrect:false},{text:"pay",isCorrect:false}] },
+            { id: 9, text: "Which word contains the short vowel sound /e/ as in 'desk'?", hasAudio: true, audioWord: "ten", options: [{text:"ten",isCorrect:true},{text:"see",isCorrect:false},{text:"day",isCorrect:false},{text:"boy",isCorrect:false}] },
+            { id: 10, text: "What is the initial vowel sound in the word 'about'?", options: [{text:"/ə/ (schwa)",isCorrect:true},{text:"/i:/",isCorrect:false},{text:"/u:/",isCorrect:false},{text:"/æ/",isCorrect:false}] },
+            { id: 11, text: "What electronic device is essential for office coding and typing?", hasAudio: true, audioWord: "computer", options: [{text:"computer",isCorrect:true},{text:"menu",isCorrect:false},{text:"bill",isCorrect:false},{text:"father",isCorrect:false}] },
+            { id: 12, text: "The person who is responsible for managing a team at work is a ________.", options: [{text:"manager",isCorrect:true},{text:"colleague",isCorrect:false},{text:"brother",isCorrect:false},{text:"sister",isCorrect:false}] },
+            { id: 13, text: "Which of the following words contains the vowel sound /ɜ:/?", hasAudio: true, audioWord: "girl", options: [{text:"girl",isCorrect:true},{text:"four",isCorrect:false},{text:"bad",isCorrect:false},{text:"on",isCorrect:false}] },
+            { id: 14, text: "Which word contains the long vowel sound /ɔ:/ as in 'law'?", hasAudio: true, audioWord: "four", options: [{text:"four",isCorrect:true},{text:"on",isCorrect:false},{text:"cup",isCorrect:false},{text:"ten",isCorrect:false}] },
+            { id: 15, text: "A male sibling who shares the same parents is called a ________.", options: [{text:"brother",isCorrect:true},{text:"sister",isCorrect:false},{text:"father",isCorrect:false},{text:"colleague",isCorrect:false}] },
+            { id: 16, text: "A female sibling who shares the same parents is called a ________.", options: [{text:"sister",isCorrect:true},{text:"brother",isCorrect:false},{text:"mother",isCorrect:false},{text:"manager",isCorrect:false}] },
+            { id: 17, text: "Which word contains the short open sound /æ/ as in 'cat'?", hasAudio: true, audioWord: "bad", options: [{text:"bad",isCorrect:true},{text:"bed",isCorrect:false},{text:"bee",isCorrect:false},{text:"box",isCorrect:false}] },
+            { id: 18, text: "Which word has the short central vowel sound /ʌ/ as in 'bus'?", hasAudio: true, audioWord: "cup", options: [{text:"cup",isCorrect:true},{text:"two",isCorrect:false},{text:"see",isCorrect:false},{text:"far",isCorrect:false}] },
+            { id: 19, text: "The paper showing the final amount you must pay in a cafe is the ________.", options: [{text:"bill",isCorrect:true},{text:"menu",isCorrect:false},{text:"order",isCorrect:false},{text:"computer",isCorrect:false}] },
+            { id: 20, text: "If the food served tastes exceptionally wonderful, it is ________.", options: [{text:"delicious",isCorrect:true},{text:"bad",isCorrect:false},{text:"thin",isCorrect:false},{text:"wet",isCorrect:false}] },
+            { id: 21, text: "Which word contains the long vowel sound /ɑ:/ as in 'car'?", hasAudio: true, audioWord: "far", options: [{text:"far",isCorrect:true},{text:"sit",isCorrect:false},{text:"on",isCorrect:false},{text:"ten",isCorrect:false}] },
+            { id: 22, text: "Which word contains the short vowel sound /ɒ/ as in 'hot'?", hasAudio: true, audioWord: "on", options: [{text:"on",isCorrect:true},{text:"see",isCorrect:false},{text:"two",isCorrect:false},{text:"girl",isCorrect:false}] },
+            { id: 23, text: "An event where company employees assemble to discuss projects is a ________.", options: [{text:"meeting",isCorrect:true},{text:"menu",isCorrect:false},{text:"bill",isCorrect:false},{text:"father",isCorrect:false}] },
+            { id: 24, text: "A person you collaborate with in a professional environment is a ________.", options: [{text:"colleague",isCorrect:true},{text:"brother",isCorrect:false},{text:"manager",isCorrect:false},{text:"mother",isCorrect:false}] },
+            { id: 25, text: "Which word contains the centering diphthong sound /ɪə/?", hasAudio: true, audioWord: "here", options: [{text:"here",isCorrect:true},{text:"day",isCorrect:false},{text:"boy",isCorrect:false},{text:"no",isCorrect:false}] },
+            { id: 26, text: "Which word contains the closing diphthong sound /eɪ/?", hasAudio: true, audioWord: "day", options: [{text:"day",isCorrect:true},{text:"here",isCorrect:false},{text:"tour",isCorrect:false},{text:"how",isCorrect:false}] },
+            { id: 27, text: "Which word starts with the voiceless dental fricative /θ/?", hasAudio: true, audioWord: "thin", options: [{text:"thin",isCorrect:true},{text:"this",isCorrect:false},{text:"tea",isCorrect:false},{text:"pen",isCorrect:false}] },
+            { id: 28, text: "Which word starts with the voiced dental fricative /ð/?", hasAudio: true, audioWord: "this", options: [{text:"this",isCorrect:true},{text:"thin",isCorrect:false},{text:"cat",isCorrect:false},{text:"get",isCorrect:false}] },
+            { id: 29, text: "Which word contains the diphthong sound /ɔɪ/?", hasAudio: true, audioWord: "boy", options: [{text:"boy",isCorrect:true},{text:"no",isCorrect:false},{text:"day",isCorrect:false},{text:"here",isCorrect:false}] },
+            { id: 30, text: "Which word contains the diphthong sound /əʊ/?", hasAudio: true, audioWord: "no", options: [{text:"no",isCorrect:true},{text:"how",isCorrect:false},{text:"boy",isCorrect:false},{text:"day",isCorrect:false}] }
+        ];
+
+        // NGÂN HÀNG CÂU HỎI TIẾNG ANH ĐỘC LẬP CHO BÀI 2 (ĐỦ ĐÚNG 40 CÂU)
+        const quiz2Questions = [
+            { id: 1, text: "What is the most polite and natural response to 'How are you today?'", options: [{text:"I am doing great, thank you. And you?",isCorrect:true},{text:"No, I am not a standard manager.",isCorrect:false},{text:"This is a delicious menu.",isCorrect:false},{text:"Goodbye, see you later.",isCorrect:false}] },
+            { id: 2, text: "Complete the welcoming phrase: 'Nice to ________ you.'", options: [{text:"meet",isCorrect:true},{text:"meeting",isCorrect:false},{text:"met",isCorrect:false},{text:"sees",isCorrect:false}] },
+            { id: 3, text: "What is the standard professional greeting when entering the office at 8 AM?", options: [{text:"Good morning",isCorrect:true},{text:"Good afternoon",isCorrect:false},{text:"Good night",isCorrect:false},{text:"Goodbye",isCorrect:false}] },
+            { id: 4, text: "What expression is used before someone goes to sleep at night?", options: [{text:"Good night",isCorrect:true},{text:"Good morning",isCorrect:false},{text:"Have a nice day",isCorrect:false},{text:"Hello",isCorrect:false}] },
+            { id: 5, text: "If a colleague helps you finalize a difficult task, you say: '________'", options: [{text:"Thank you very much",isCorrect:true},{text:"You are a menu",isCorrect:false},{text:"Goodbye sister",isCorrect:false},{text:"Never mind computer",isCorrect:false}] },
+            { id: 6, text: "A formal talk given to describe a new commercial plan to office executives is a ________.", options: [{text:"presentation",isCorrect:true},{text:"deadline",isCorrect:false},{text:"salary",isCorrect:false},{text:"task",isCorrect:false}] },
+            { id: 7, text: "The final time or targeted date by which an office assignment must be finished is the ________.", options: [{text:"deadline",isCorrect:true},{text:"office hours",isCorrect:false},{text:"workspace",isCorrect:false},{text:"project",isCorrect:false}] },
+            { id: 8, text: "A professional written document describing the statistical outcomes of a project is a ________.", options: [{text:"report",isCorrect:true},{text:"bill",isCorrect:false},{text:"menu",isCorrect:false},{text:"father",isCorrect:false}] },
+            { id: 9, text: "A planned piece of collaborative work designed to achieve a specific business goal is a ________.", options: [{text:"project",isCorrect:true},{text:"colleague",isCorrect:false},{text:"menu",isCorrect:false},{text:"bill",isCorrect:false}] },
+            { id: 10, text: "The fixed working period set by companies (typically 9 AM to 5 PM) is called ________.", options: [{text:"office hours",isCorrect:true},{text:"salary package",isCorrect:false},{text:"meeting log",isCorrect:false},{text:"deadline",isCorrect:false}] },
+            { id: 11, text: "The regular fixed financial payment received monthly by an employee is called a ________.", options: [{text:"salary",isCorrect:true},{text:"tip",isCorrect:false},{text:"bill",isCorrect:false},{text:"menu",isCorrect:false}] },
+            { id: 12, text: "A cohesive group of professional individuals working together towards a common vision is a ________.", options: [{text:"team",isCorrect:true},{text:"manager",isCorrect:false},{text:"computer",isCorrect:false},{text:"colleague",isCorrect:false}] },
+            { id: 13, text: "A single distinct piece of work or duty that an employee is assigned to complete is a ________.", options: [{text:"task",isCorrect:true},{text:"presentation",isCorrect:false},{text:"salary",isCorrect:false},{text:"workspace",isCorrect:false}] },
+            { id: 14, text: "The digital formal mailing system used for asynchronous corporate communication is ________.", options: [{text:"email",isCorrect:true},{text:"Lottie file",isCorrect:false},{text:"WooCommerce",isCorrect:false},{text:"audio log",isCorrect:false}] },
+            { id: 15, text: "The exact area (physical office desk or virtual workstation) where someone works is their ________.", options: [{text:"workspace",isCorrect:true},{text:"menu block",isCorrect:false},{text:"bill tracker",isCorrect:false},{text:"family loop",isCorrect:false}] },
+            { id: 16, text: "Which English word pair perfectly contrasts the long /i:/ and short /ɪ/ vowel sounds?", options: [{text:"sheep / ship",isCorrect:true},{text:"pool / pull",isCorrect:false},{text:"bed / bad",isCorrect:false},{text:"cot / caught",isCorrect:false}] },
+            { id: 17, text: "Which English word pair contrasts the long /u:/ and short /ʊ/ vowel sounds?", options: [{text:"pool / pull",isCorrect:true},{text:"sheep / ship",isCorrect:false},{text:"bed / bad",isCorrect:false},{text:"van / fan",isCorrect:false}] },
+            { id: 18, text: "Which English word pair contrasts the short /e/ and open bed /æ/ vowel sounds?", options: [{text:"bed / bad",isCorrect:true},{text:"pool / pull",isCorrect:false},{text:"cot / caught",isCorrect:false},{text:"think / this",isCorrect:false}] },
+            { id: 19, text: "Which English word pair contrasts the short /ɒ/ and long /ɔ:/ vowel sounds?", options: [{text:"cot / caught",isCorrect:true},{text:"sheep / ship",isCorrect:false},{text:"van / fan",isCorrect:false},{text:"sing / sink",isCorrect:false}] },
+            { id: 20, text: "Which English word pair contrasts the voiced labiodental /v/ and voiceless /f/?", options: [{text:"van / fan",isCorrect:true},{text:"wet / vet",isCorrect:false},{text:"yes / jess",isCorrect:false},{text:"hat / cat",isCorrect:false}] },
+            { id: 21, text: "Which English word pair contrasts the voiceless dental fricative /θ/ and voiced /ð/?", options: [{text:"think / this",isCorrect:true},{text:"sing / sink",isCorrect:false},{text:"wet / vet",isCorrect:false},{text:"bed / bad",isCorrect:false}] },
+            { id: 22, text: "Which English word pair contrasts the velar nasal /ŋ/ and dental final stop /k/?", options: [{text:"sing / sink",isCorrect:true},{text:"hat / cat",isCorrect:false},{text:"yes / jess",isCorrect:false},{text:"pool / pull",isCorrect:false}] },
+            { id: 23, text: "Which English word pair contrasts the initial glottal /h/ and velar stop /k/?", options: [{text:"hat / cat",isCorrect:true},{text:"wet / vet",isCorrect:false},{text:"yes / jess",isCorrect:false},{text:"sheep / ship",isCorrect:false}] },
+            { id: 24, text: "Which English word pair contrasts the bilabial semivowel /w/ and labiodental fricative /v/?", options: [{text:"wet / vet",isCorrect:true},{text:"van / fan",isCorrect:false},{text:"think / this",isCorrect:false},{text:"cot / caught",isCorrect:false}] },
+            { id: 25, text: "Which English word pair contrasts the palatal semivowel /j/ and palato-alveolar affricate /dʒ/?", options: [{text:"yes / jess",isCorrect:true},{text:"hat / cat",isCorrect:false},{text:"sing / sink",isCorrect:false},{text:"pool / pull",isCorrect:false}] },
+            { id: 26, text: "To secure a specific table at a restaurant prior to your arrival means to make a ________.", options: [{text:"reservation",isCorrect:true},{text:"bill order",isCorrect:false},{text:"menu sheet",isCorrect:false},{text:"workspace setup",isCorrect:false}] },
+            { id: 27, text: "Before preparing to exit a restaurant, you politely ask the server or waiter for the ________.", options: [{text:"check (or bill)",isCorrect:true},{text:"menu chart",isCorrect:false},{text:"office task",isCorrect:false},{text:"presentation",isCorrect:false}] },
+            { id: 28, text: "If a restaurant patron cannot consume lactose or nuts, they have a strict dietary ________.", options: [{text:"restriction",isCorrect:true},{text:"delicious guide",isCorrect:false},{text:"salary scale",isCorrect:false},{text:"meeting log",isCorrect:false}] },
+            { id: 29, text: "Gratuity or extra pocket money given voluntarily to a waiter for exceptional service is a ________.", options: [{text:"tip",isCorrect:true},{text:"bill",isCorrect:false},{text:"menu",isCorrect:false},{text:"salary",isCorrect:false}] },
+            { id: 30, text: "The primary professional person who cooks and designs culinary dishes in a kitchen is the ________.", options: [{text:"chef",isCorrect:true},{text:"manager",isCorrect:false},{text:"colleague",isCorrect:false},{text:"brother",isCorrect:false}] },
+            { id: 31, text: "A light culinary course or small introductory dish served prior to the primary meal is an ________.", options: [{text:"appetizer",isCorrect:true},{text:"dessert",isCorrect:false},{text:"bill block",isCorrect:false},{text:"menu card",isCorrect:false}] },
+            { id: 32, text: "The delicious, sweet culinary course traditionally consumed at the absolute end of a full meal is ________.", options: [{text:"dessert",isCorrect:true},{text:"appetizer",isCorrect:false},{text:"order sheet",isCorrect:false},{text:"office hours",isCorrect:false}] },
+            { id: 33, text: "If a specific recipe or dish is uniquely curated and highly recommended by a restaurant, it is a house ________.", options: [{text:"specialty",isCorrect:true},{text:"workspace",isCorrect:false},{text:"deadline",isCorrect:false},{text:"colleague unit",isCorrect:false}] },
+            { id: 34, text: "A commercial individual who visits an establishment to purchase and consume food is a ________.", options: [{text:"customer",isCorrect:true},{text:"manager",isCorrect:false},{text:"father",isCorrect:false},{text:"brother",isCorrect:false}] },
+            { id: 35, text: "Drinking water that naturally or artificially contains safe carbonation bubbles is called ________ water.", options: [{text:"sparkling",isCorrect:true},{text:"delicious",isCorrect:false},{text:"thin",isCorrect:false},{text:"voiced",isCorrect:false}] },
+            { id: 36, text: "Your legal biological mother and father taken together are formally referred to as your ________.", options: [{text:"parents",isCorrect:true},{text:"colleagues",isCorrect:false},{text:"managers",isCorrect:false},{text:"siblings",isCorrect:false}] },
+            { id: 37, text: "People who strictly belong to the exact same extended ancestral family tree are your ________.", options: [{text:"relatives",isCorrect:true},{text:"customers",isCorrect:false},{text:"chefs",isCorrect:false},{text:"waiters",isCorrect:false}] },
+            { id: 38, text: "The immediate biological son or daughter of your direct aunt or uncle is your ________.", options: [{text:"cousin",isCorrect:true},{text:"brother",isCorrect:false},{text:"father",isCorrect:false},{text:"manager",isCorrect:false}] },
+            { id: 39, text: "A familiar individual who resides right next door or extremely near to your primary house is a ________.", options: [{text:"neighbor",isCorrect:true},{text:"colleague",isCorrect:false},{text:"chef",isCorrect:false},{text:"parent",isCorrect:false}] },
+            { id: 40, text: "The social act of intentionally making unfamiliar persons known to one another by name is an ________.", options: [{text:"introduction",isCorrect:true},{text:"order block",isCorrect:false},{text:"office project",isCorrect:false},{text:"deadline scale",isCorrect:false}] }
+        ];
+
+        // HÀM BIÊN DỊCH VÀ ĐỔ DỮ LIỆU ĐỘNG RA GIAO DIỆN WEB
+        function renderQuizSystem(quizArray, containerId, prefix) {
+            const container = document.getElementById(containerId);
+            if(!container) return;
+            
+            let htmlContent = '';
+            quizArray.forEach((q, idx) => {
+                let mediaElement = '';
+                if(q.hasAudio) {
+                    mediaElement = `<button type="button" class="quiz-audio-trigger" onclick="runSpeech('${q.audioWord}')"><i class="fa-solid fa-volume-high"></i></button>`;
+                }
+
+                let shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+
+                htmlContent += `
+                    <div class="question-item">
+                        <p class="question-text">Question ${idx + 1}: ${q.text} ${mediaElement}</p>
+                        <div class="options-grid">
+                            ${shuffledOptions.map((opt) => `
+                                <label class="option-label">
+                                    <input type="radio" name="${prefix}_q_${q.id}" value="${opt.isCorrect ? 'correct' : 'wrong'}" required>
+                                    ${opt.text}
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = htmlContent;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuizSystem(quiz1Questions, 'quiz-1-questions-container', 'p1');
+            renderQuizSystem(quiz2Questions, 'quiz-2-questions-container', 'p2');
+        });
+
+        // HÀM ĐIỀU HƯỚNG CHUYỂN TRANG CHỦ ĐỘNG (SPA NAVIGATION)
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(view => view.classList.remove('active'));
+            document.querySelectorAll('.nav-menu .nav-item').forEach(menu => menu.classList.remove('active'));
+            
+            const targetView = document.getElementById('view-' + pageId);
+            const targetMenu = document.getElementById('menu-' + pageId);
+            
+            if(targetView) targetView.classList.add('active');
+            if(targetMenu) targetMenu.classList.add('active');
+            
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Bộ đếm lượng học viên trực tuyến
+        let counterNum = 14250;
+        setInterval(() => {
+            counterNum += Math.floor(Math.random() * 3) + 1;
+            const counterEl = document.getElementById('user-counter');
+            if(counterEl) counterEl.innerText = counterNum.toLocaleString('vi-VN');
+        }, 3000);
+
+        // Web Speech API phát âm chuẩn tốc độ 0.75x chậm rõ ràng
+        function runSpeech(textData) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); 
+                let utterance = new SpeechSynthesisUtterance(textData);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.75; 
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function triggerIpaSpeech(word, hint) {
+            alert("Mẹo căn chỉnh khẩu hình bài học:\n" + hint);
+            runSpeech(word);
+        }
+
+        function runDialogue() {
+            runSpeech("Hello! How are you today?");
+            setTimeout(() => { runSpeech("Hi! I am doing great, thank you. And you?"); }, 2500);
+        }
+
+        // Điều khiển chuyển đổi Tab giữa Bài 1 và Bài 2
+        function toggleQuizPanel(panelNum) {
+            document.querySelectorAll('.quiz-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.quiz-tab-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById('panel-quiz-' + panelNum).classList.add('active');
+            document.getElementById('tab-q' + panelNum).classList.add('active');
+        }
+
+        // CHẤM ĐIỂM TỰ ĐỘNG & BẮN PHÁO HOA ĂN MỪNG
+        function evaluateQuizScore(event, quizId, totalItems) {
+            event.preventDefault();
+            const form = document.getElementById('form-q' + quizId);
+            const data = new FormData(form);
+            let score = 0;
+
+            for (let value of data.values()) {
+                if (value === 'correct') score++;
+            }
+
+            const elementToUse = document.getElementById('output-result-' + quizId);
+            if(!elementToUse) return;
+            
+            elementToUse.style.display = 'block';
+            elementToUse.innerHTML = `Kết quả chấm điểm: Đúng ${score}/${totalItems} câu.`;
+
+            if (score === totalItems) {
+                elementToUse.innerHTML += `<br><span style="color:#2E7D32">🎉 Quá tuyệt vời! Bạn đạt điểm số tối đa tuyệt đối. Pháo hoa vinh danh chúc mừng!</span>`;
+                launchConfettiEffect();
+            } else {
+                elementToUse.innerHTML += `<br><span style="color:var(--accent)">Bạn đúng được ${score}/${totalItems} câu. Hãy rà soát lại kiến thức để đạt điểm tuyệt đối nhé!</span>`;
+            }
+        }
+
+        function launchConfettiEffect() {
+            let duration = 3 * 1000;
+            let animationEnd = Date.now() + duration;
+            let defaults = { startVelocity: 25, spread: 360, ticks: 50, zIndex: 3000 };
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            let interval = setInterval(function() {
+                let timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                let particleCount = 40 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        // Trợ lý ảo AI Chatbox giải đáp thắc mắc
+        function toggleChatWidget() { document.getElementById('chat-box-view').classList.toggle('active'); }
+        function handleChatSubmit() {
+            const inputField = document.getElementById('chat-user-input');
+            const query = inputField.value.trim();
+            if(!query) return;
+
+            const box = document.getElementById('chat-msg-area');
+            let userBubble = document.createElement('div');
+            userBubble.className = 'chat-bubble user'; userBubble.innerText = query;
+            box.appendChild(userBubble);
+            inputField.value = ''; box.scrollTop = box.scrollHeight;
+
+            setTimeout(() => {
+                let botBubble = document.createElement('div');
+                botBubble.className = 'chat-bubble bot';
+                
+                if (query.toLowerCase().includes('θ') || query.toLowerCase().includes('thin')) {
+                    botBubble.innerText = "Để phát âm /θ/ (như từ 'thin'), bạn đặt nhẹ đầu lưỡi ở giữa răng cửa trên và dưới, sau đó thổi mạnh hơi qua khe răng mà không làm rung cổ họng nhé!";
+                } else if (query.toLowerCase().includes('ð') || query.toLowerCase().includes('this')) {
+                    botBubble.innerText = "Âm /ð/ (như từ 'this') có vị trí đặt lưỡi giữa 2 răng tương tự như /θ/, tuy nhiên bạn cần đè hơi để dây thanh quản ở cổ họng rung mạnh lên.";
+                } else {
+                    botBubble.innerText = "HMB AI đã ghi nhận câu hỏi! Để học phát âm chuẩn xác nhất, bạn hãy nhấn trực tiếp vào các ô ký tự trong tab 'Phát Âm (IPA)' để kích hoạt mẹo khẩu hình.";
+                }
+                box.appendChild(botBubble); box.scrollTop = box.scrollHeight;
+            }, 600);
+        }
+    </script>
+</body>
+</html>
